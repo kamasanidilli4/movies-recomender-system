@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-id="th-modified">CineMatch - Movie Recommendation System</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="style.css">
+<meta property="og:title" content="CineMatch - Movie Recommendation System" data-id="th-modified" ><meta property="og:image" content="https://tiiny.host/assets/logo-purple-bg.png" data-id="th-modified" ><meta property="og:image:width" content="1501" data-id="th-modified" ><meta property="og:image:height" content="1501" data-id="th-modified" ><meta property="og:image:type" content="image/png" data-id="th-modified" ><meta property="og:url" content="https://movie-recomendation-system-60dc77.tiiny.site/" data-id="th-modified" ><meta property="og:type" content="website" data-id="th-modified" ><script defer data-domain="movie-recomendation-system-60dc77.tiiny.site" src="https://analytics.tiiny.site/js/plausible.js"></script><script type="text/javascript" src="https://tiiny.host/ad-script.js"></script></head>
+<body>
+  <div id="drawerOverlay" class="drawer-overlay" hidden></div>
+  <div class="app-shell">
+    <aside id="filterPanel" class="sidebar" aria-label="Recommendation filters" aria-hidden="true">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-mark">CM</div>
+          <div>
+            <h1>CineMatch</h1>
+            <p>Live movie discovery</p>
+          </div>
+        </div>
+        <button type="button" id="closeFiltersButton" class="icon-button close-filter-button" aria-label="Close filters">x</button>
+      </div>
+
+      <form id="preferenceForm" class="controls">
+        <div class="filter-title">
+          <span class="live-dot"></span>
+          <span>Live movie data</span>
+        </div>
+
+        <p id="apiStatus" class="api-status">Loading live movie data...</p>
+
+        <fieldset>
+          <legend>Genres</legend>
+          <div id="genreFilters" class="chip-grid"></div>
+        </fieldset>
+
+        <label class="field">
+          <span>Language</span>
+          <select id="languageSelect">
+            <option value="any">All languages</option>
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="kn">Kannada</option>
+            <option value="ko">Korean</option>
+            <option value="ja">Japanese</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Release year</span>
+          <select id="yearSelect">
+            <option value="any">Any year</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Rating</span>
+          <select id="ratingSelect">
+            <option value="any">Any rating</option>
+            <option value="9">9+ stars</option>
+            <option value="8">8+ stars</option>
+            <option value="7">7+ stars</option>
+            <option value="6">6+ stars</option>
+            <option value="5">5+ stars</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Runtime</span>
+          <select id="runtimeSelect">
+            <option value="any">Any runtime</option>
+            <option value="0">Under 90 min</option>
+            <option value="90">90+ min</option>
+            <option value="110">110+ min</option>
+            <option value="130">130+ min</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Streaming provider</span>
+          <select id="providerSelect">
+            <option value="any">Any provider</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Sort by</span>
+          <select id="sortSelect" aria-label="Sort movies">
+            <option value="popularity.desc">Popularity descending</option>
+            <option value="popularity.asc">Popularity ascending</option>
+            <option value="vote_average.desc">Rating descending</option>
+            <option value="vote_average.asc">Rating ascending</option>
+            <option value="primary_release_date.desc">Release date descending</option>
+            <option value="primary_release_date.asc">Release date ascending</option>
+            <option value="original_title.asc">Title A-Z</option>
+            <option value="original_title.desc">Title Z-A</option>
+          </select>
+        </label>
+
+        <button type="button" id="applyFiltersButton" class="secondary-button">Apply filters</button>
+        <button type="button" id="resetButton" class="secondary-button">Reset filters</button>
+      </form>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-main">
+          <button type="button" id="menuButton" class="icon-button menu-button" aria-label="Open filters" aria-expanded="false" aria-controls="filterPanel">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <div>
+            <p class="eyebrow">CineMatch dashboard</p>
+            <h2>Discover, compare, and track movies</h2>
+          </div>
+        </div>
+
+        <div class="top-search">
+          <label for="searchInput">Search</label>
+          <div class="search-box">
+            <input id="searchInput" type="search" placeholder="Search any movie title" autocomplete="off" aria-autocomplete="list" aria-controls="searchSuggestions">
+            <button type="button" id="searchButton" class="search-button" aria-label="Search movies">Search</button>
+            <div id="searchSuggestions" class="search-suggestions" role="listbox" hidden></div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <a href="#recommendations">Recommended</a>
+          <a href="#upcoming">Upcoming</a>
+          <button type="button" id="themeToggleButton" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+            <span class="theme-toggle-track">
+              <span class="theme-toggle-thumb"></span>
+            </span>
+            <span id="themeToggleText">Light</span>
+          </button>
+          <button type="button" id="profileButton" class="profile-button" aria-label="Open profile and filters">CM</button>
+        </div>
+      </header>
+
+      <section class="hero" aria-label="Recommendation summary">
+        <div>
+          <p class="eyebrow">Smart picks for tonight</p>
+          <h2 id="heroTitle">Search live movie data and discover upcoming releases.</h2>
+          <p id="heroCopy">Search current movie data, view release dates, and browse movies coming soon.</p>
+        </div>
+        <div class="hero-stats" aria-label="Recommendation stats">
+          <span><strong id="matchCount">0</strong> matches</span>
+          <span><strong id="topScore">0%</strong> top score</span>
+        </div>
+      </section>
+
+      <section id="recommendations" class="content-band">
+        <div class="section-header">
+          <div>
+            <p id="resultEyebrow" class="eyebrow">Recommended</p>
+            <h2 id="resultTitle">Best matches</h2>
+          </div>
+          <select id="sortSelect" aria-label="Sort movies">
+            <option value="popular">Sort by popular</option>
+            <option value="match">Sort by match</option>
+            <option value="rating">Sort by rating</option>
+            <option value="year">Sort by newest</option>
+          </select>
+        </div>
+        <div id="movieGrid" class="movie-grid" aria-live="polite"></div>
+        <p id="emptyState" class="empty-state" hidden>No movies match these filters yet. Try a lower rating or fewer genres.</p>
+      </section>
+
+      <section id="searchRecommendationSection" class="content-band recommendation-band" hidden>
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Based on your search</p>
+            <h2 id="searchRecommendationTitle">Movies you may like</h2>
+          </div>
+        </div>
+        <div id="searchRecommendationGrid" class="movie-grid compact-grid" aria-live="polite"></div>
+        <p id="searchRecommendationState" class="empty-state"></p>
+      </section>
+
+      <section id="upcoming" class="content-band">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Coming soon</p>
+            <h2>Upcoming movies</h2>
+          </div>
+          <button type="button" id="refreshUpcomingButton" class="refresh-button">Refresh</button>
+        </div>
+        <div id="upcomingGrid" class="movie-grid compact-grid" aria-live="polite"></div>
+        <p id="upcomingState" class="empty-state">Loading upcoming release dates...</p>
+      </section>
+
+      <section id="trendingToday" class="content-band">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Trending</p>
+            <h2>Trending today</h2>
+          </div>
+        </div>
+        <div id="trendingTodayGrid" class="movie-grid compact-grid" aria-live="polite"></div>
+        <p id="trendingTodayState" class="empty-state">Loading trending movies...</p>
+      </section>
+
+      <section id="trendingWeek" class="content-band">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Trending</p>
+            <h2>Trending this week</h2>
+          </div>
+        </div>
+        <div id="trendingWeekGrid" class="movie-grid compact-grid" aria-live="polite"></div>
+        <p id="trendingWeekState" class="empty-state">Loading weekly trending movies...</p>
+      </section>
+
+      <section id="topRated" class="content-band">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Top rated</p>
+            <h2>Top rated movies</h2>
+          </div>
+        </div>
+        <div id="topRatedGrid" class="movie-grid compact-grid" aria-live="polite"></div>
+        <p id="topRatedState" class="empty-state">Loading top rated movies...</p>
+      </section>
+
+      <section id="nowPlaying" class="content-band">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Now playing</p>
+            <h2>In theaters now</h2>
+          </div>
+        </div>
+        <div id="nowPlayingGrid" class="movie-grid compact-grid" aria-live="polite"></div>
+        <p id="nowPlayingState" class="empty-state">Loading now playing movies...</p>
+      </section>
+
+    </main>
+  </div>
+
+  <template id="movieCardTemplate">
+    <article class="movie-card">
+      <img class="poster" src="" alt="">
+      <div class="movie-body">
+        <div class="movie-title-row">
+          <h3></h3>
+          <span class="score-pill"></span>
+        </div>
+        <p class="meta"></p>
+        <p class="description"></p>
+        <div class="tag-row"></div>
+        <button type="button" class="details-button">View details</button>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="movieDialog" class="movie-dialog">
+    <div class="dialog-shell">
+      <button type="button" id="closeDialogButton" class="dialog-close" aria-label="Close movie details">x</button>
+      <img id="dialogPoster" src="" alt="">
+      <div class="dialog-content">
+        <p class="eyebrow" id="dialogMeta"></p>
+        <h2 id="dialogTitle"></h2>
+        <p id="dialogDescription"></p>
+        <div id="dialogTags" class="tag-row"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
